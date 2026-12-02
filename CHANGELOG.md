@@ -38,8 +38,9 @@ version rule working.
 
 - **`tool/execution`** checks `execution.taskSupport`, a 2025-11-25
   field. 2026-07-28 moved tasks into the `io.modelcontextprotocol/tasks`
-  extension, which has no per-tool field; the code is removed in a
-  later release.
+  extension, which has no per-tool field. Its message now says so. Under
+  the deprecation window in the README's Stability guarantees, the code
+  keeps working in 0.0.12 and is removed in 0.0.13.
 
 ### Security
 

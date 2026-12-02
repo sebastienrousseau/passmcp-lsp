@@ -72,7 +72,7 @@ error, a SHOULD a warning.
 | `tool/required-undeclared` | warning | A `required` name that `properties` does not declare. |
 | `tool/annotations` | error, warning | `annotations` is not an object or a hint is not a boolean (error); `destructiveHint` set on a read-only tool, where it means nothing (warning). |
 | `tool/read-only-hint` | info | No `readOnlyHint`: it defaults to false, and passmcp does not invoke the tool by default. |
-| `tool/execution` | error | `execution.taskSupport` is not `forbidden`, `optional` or `required`. Deprecated: the field is 2025-11-25's; 2026-07-28 moved tasks into an extension with no per-tool field. |
+| `tool/execution` | error | `execution.taskSupport` is not `forbidden`, `optional` or `required`. Deprecated: the field is 2025-11-25's; 2026-07-28 moved tasks into an extension with no per-tool field; removed in 0.0.13. |
 | `tool/x-mcp-header` | error | An `x-mcp-header` that is not a non-empty HTTP field-name token, repeats another ignoring case, sits on a property whose `type` is not `integer`, `string` or `boolean`, or is not on a property reached from the root through `properties` keys alone. A Streamable HTTP client drops the tool. |
 | `tool/description` | info | No description; an agent chooses tools by their descriptions. |
 

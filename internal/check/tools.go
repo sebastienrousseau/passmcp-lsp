@@ -218,9 +218,11 @@ func checkAnnotations(t *jsondoc.Node) []Diagnostic {
 
 // checkExecution checks the 2025-11-25 execution.taskSupport field.
 // Revision 2026-07-28 moved tasks into the io.modelcontextprotocol/tasks
-// extension, which has no per-tool field; the check stays for one release
-// because tool/execution is a published code (README, Stability
-// guarantees) and a 2025-11-25 client still reads the field.
+// extension, which has no per-tool field. tool/execution is a published
+// code, and the README's deprecation window keeps a deprecated code working
+// for at least one release after the one that announces it: deprecated in
+// 0.0.11, it is removed in 0.0.13. A 2025-11-25 client still reads the
+// field until then.
 func checkExecution(e *jsondoc.Node) []Diagnostic {
 	if e == nil {
 		return nil
@@ -235,5 +237,5 @@ func checkExecution(e *jsondoc.Node) []Diagnostic {
 			return nil
 		}
 	}
-	return []Diagnostic{at(ts, Error, "tool/execution", "execution.taskSupport must be \"forbidden\", \"optional\" or \"required\"")}
+	return []Diagnostic{at(ts, Error, "tool/execution", "execution.taskSupport must be \"forbidden\", \"optional\" or \"required\" (deprecated: execution was removed from Tool in MCP 2026-07-28; tasks are the io.modelcontextprotocol/tasks extension)")}
 }
