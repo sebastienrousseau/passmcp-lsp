@@ -12,6 +12,14 @@ All notable changes to passmcp-lsp are documented here. The format follows
 the family carries one version, and a release here with nothing in it is the
 version rule working.
 
+## [Unreleased]
+
+### Security
+
+- **Floor `minimatch` at 11.0.8 in `/editors/vscode`.** The override
+  `^11.0.1` resolved 11.0.4, inside GHSA-cf2h-pxjq-68xw and
+  GHSA-hqmv-qgp3-jx75; it now resolves 11.0.9.
+
 ## [0.0.10] - 2026-11-13
 
 In lockstep with passmcp 0.0.10, which brings the six Apache-2.0 MCP
