@@ -14,6 +14,26 @@ version rule working.
 
 ## [Unreleased]
 
+### Changed
+
+- **Tool definitions are checked against MCP 2026-07-28**, not
+  2025-11-25. An `outputSchema` may now have any root `type`, an array
+  included, as the revision allows; `inputSchema` still needs
+  `"type": "object"`.
+- **New code `tool/x-mcp-header`** (error): an `x-mcp-header` value
+  that is empty, not an HTTP field-name token, or repeats another
+  ignoring case, or that sits on a property not of type `integer`,
+  `string` or `boolean` or not reached from the root through
+  `properties` alone. A Streamable HTTP client must drop such a tool
+  from `tools/list`.
+
+### Deprecated
+
+- **`tool/execution`** checks `execution.taskSupport`, a 2025-11-25
+  field. 2026-07-28 moved tasks into the `io.modelcontextprotocol/tasks`
+  extension, which has no per-tool field; the code is removed in a
+  later release.
+
 ### Security
 
 - **Floor `minimatch` at 11.0.8 in `/editors/vscode`.** The override

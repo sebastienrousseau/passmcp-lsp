@@ -10,13 +10,14 @@ import (
 )
 
 // The rules below are the Tool definition of the MCP specification,
-// revision 2025-11-25 (schema.ts and server/tools): a name, an inputSchema
-// whose root is type "object", an optional outputSchema restricted the same
-// way, boolean annotation hints, and the naming guidance of "Tool Names".
-// A MUST becomes an error, a SHOULD a warning.
+// revision 2026-07-28 (schema.ts and server/tools): a name, an inputSchema
+// whose root is type "object", an optional outputSchema that may be any
+// JSON Schema 2020-12 object, the x-mcp-header annotation (toolheaders.go),
+// boolean annotation hints, and the naming guidance of "Tool Names". A
+// MUST becomes an error, a SHOULD a warning.
 
 // SpecRevision is the MCP revision the tool rules come from.
-const SpecRevision = "2025-11-25"
+const SpecRevision = "2026-07-28"
 
 // isToolsDocument recognises a single tool, an array of tools, or a
 // tools/list result.
@@ -60,6 +61,7 @@ func checkTool(t *jsondoc.Node, names map[string]bool) []Diagnostic {
 		out = append(out, at(head(t), Error, "tool/input-schema", "the tool has no inputSchema; a tool with no parameters uses {\"type\": \"object\", \"additionalProperties\": false}"))
 	} else {
 		out = append(out, rootSchema(in, "inputSchema")...)
+		out = append(out, checkHeaders(in)...)
 	}
 	if o := t.Get("outputSchema"); o != nil {
 		out = append(out, rootSchema(o, "outputSchema")...)
@@ -90,13 +92,16 @@ func checkToolName(t *jsondoc.Node, names map[string]bool) []Diagnostic {
 }
 
 // rootSchema checks the root of an input or output schema: an object
-// schema, whose required names are declared properties.
+// schema, whose required names are declared properties. Only inputSchema
+// must have "type": "object" at its root, because tool arguments are
+// always an object; since 2026-07-28 an outputSchema may describe any
+// JSON value.
 func rootSchema(s *jsondoc.Node, field string) []Diagnostic {
 	if s.Kind != jsondoc.Object {
 		return []Diagnostic{at(s, Error, "tool/"+schemaCode(field), "%s must be a JSON Schema object", field)}
 	}
 	var out []Diagnostic
-	if ty := s.Get("type"); ty == nil || ty.Kind != jsondoc.String || ty.Str != "object" {
+	if ty := s.Get("type"); field == "inputSchema" && (ty == nil || ty.Kind != jsondoc.String || ty.Str != "object") {
 		target := head(s)
 		if ty != nil {
 			target = ty
@@ -211,6 +216,11 @@ func checkAnnotations(t *jsondoc.Node) []Diagnostic {
 	return out
 }
 
+// checkExecution checks the 2025-11-25 execution.taskSupport field.
+// Revision 2026-07-28 moved tasks into the io.modelcontextprotocol/tasks
+// extension, which has no per-tool field; the check stays for one release
+// because tool/execution is a published code (README, Stability
+// guarantees) and a 2025-11-25 client still reads the field.
 func checkExecution(e *jsondoc.Node) []Diagnostic {
 	if e == nil {
 		return nil

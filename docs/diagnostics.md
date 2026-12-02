@@ -59,7 +59,7 @@ Code, Cursor) and `servers` (VS Code's `.vscode/mcp.json`).
 
 ## Tool definitions
 
-The `Tool` rules of the MCP specification, revision 2025-11-25. A MUST is an
+The `Tool` rules of the MCP specification, revision 2026-07-28. A MUST is an
 error, a SHOULD a warning.
 
 | Code | Severity | When |
@@ -67,12 +67,13 @@ error, a SHOULD a warning.
 | `tool/shape` | error | A tool is not an object. |
 | `tool/name` | error, warning | No name, or not a string (error); outside 1–128 characters of `A-Z a-z 0-9 _ - .`, or a duplicate (warning). |
 | `tool/input-schema` | error | No `inputSchema`, or one whose root is not `"type": "object"`, or whose `required` is not an array. |
-| `tool/output-schema` | error | An `outputSchema` whose root is not an object schema. |
+| `tool/output-schema` | error | An `outputSchema` that is not a JSON Schema object. Its root may have any `type`, an array included, since 2026-07-28. |
 | `tool/schema-type` | error | A `type` keyword anywhere in either schema names something that is not a JSON Schema type. |
 | `tool/required-undeclared` | warning | A `required` name that `properties` does not declare. |
 | `tool/annotations` | error, warning | `annotations` is not an object or a hint is not a boolean (error); `destructiveHint` set on a read-only tool, where it means nothing (warning). |
 | `tool/read-only-hint` | info | No `readOnlyHint`: it defaults to false, and passmcp does not invoke the tool by default. |
-| `tool/execution` | error | `execution.taskSupport` is not `forbidden`, `optional` or `required`. |
+| `tool/execution` | error | `execution.taskSupport` is not `forbidden`, `optional` or `required`. Deprecated: the field is 2025-11-25's; 2026-07-28 moved tasks into an extension with no per-tool field. |
+| `tool/x-mcp-header` | error | An `x-mcp-header` that is not a non-empty HTTP field-name token, repeats another ignoring case, sits on a property whose `type` is not `integer`, `string` or `boolean`, or is not on a property reached from the root through `properties` keys alone. A Streamable HTTP client drops the tool. |
 | `tool/description` | info | No description; an agent chooses tools by their descriptions. |
 
 ## passmcp policies
