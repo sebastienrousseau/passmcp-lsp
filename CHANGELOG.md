@@ -26,6 +26,13 @@ version rule working.
   `string` or `boolean` or not reached from the root through
   `properties` alone. A Streamable HTTP client must drop such a tool
   from `tools/list`.
+- **Upgrade the VS Code extension dependencies** in `/editors/vscode`:
+  `vscode-languageclient` 12.0.0, `@vscode/vsce` 4.1.1 and `@types/node`
+  26.6.11 ([#30](https://github.com/sebastienrousseau/passmcp-lsp/pull/30)).
+- **GitHub Actions updated**: `actions/setup-go` 7.1.0,
+  `github/codeql-action` 4.39.5, `DavidAnson/markdownlint-cli2-action`
+  25.1.0, `sigstore/cosign-installer` 4.1.4 and `ossf/scorecard-action`
+  2.6.0 ([#31](https://github.com/sebastienrousseau/passmcp-lsp/pull/31)).
 
 ### Deprecated
 
