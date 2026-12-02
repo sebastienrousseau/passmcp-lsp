@@ -202,7 +202,7 @@ Everything here was first released in 0.0.2; its entry is in the
 | :--- | :--- | :--- |
 | Registry listings | `server.json` validated against the MCP Registry's 2025-12-11 schema, embedded and checked byte for byte against the published copy | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
 | Client configuration | `claude_desktop_config.json`, `.mcp.json`, `.cursor/mcp.json` and `.vscode/mcp.json`: entry shape, URLs, literal credentials | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
-| Tool definitions | The MCP 2025-11-25 `Tool` rules: names, `inputSchema` and `outputSchema` roots, JSON Schema types, annotation hints | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
+| Tool definitions | The MCP 2026-07-28 `Tool` rules: names, `inputSchema` and `outputSchema` roots, `x-mcp-header`, JSON Schema types, annotation hints | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2); the 2026-07-28 rules: [Not yet released](CHANGELOG.md#unreleased) |
 | passmcp policies | Every rule passmcp 0.0.2 applies when it reads a policy, held to passmcp's own verdicts by the `crosscheck` job | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
 | passmcp attestations | Structure and integrity, verified offline by passmcp-reporting 0.0.2 | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
 | Hover | passmcp's guidance for a check id in a policy or an attestation, from the installed passmcp | [Released in 0.0.2](https://github.com/sebastienrousseau/passmcp-lsp/releases/tag/v0.0.2) |
@@ -273,7 +273,7 @@ written into `env` or `headers`, rather than referenced as `${...}`, is a
 warning.
 
 **Tool definitions as the MCP specification states them.** A single tool,
-an array, or a `tools/list` result, checked against revision 2025-11-25:
+an array, or a `tools/list` result, checked against revision 2026-07-28:
 a MUST is an error and a SHOULD a warning. A tool without `readOnlyHint`
 is noted, because passmcp does not invoke it by default.
 

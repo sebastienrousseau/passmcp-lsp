@@ -45,6 +45,8 @@ talks to its server; its development dependencies are TypeScript, the
 the `.vsix`. All are pinned exactly in `editors/vscode/package.json` and
 locked in `package-lock.json`.
 
+CI adds no dependency to the build. ClusterFuzzLite's `build_fuzzers` and `run_fuzzers` actions (pinned to the commit `v1` names) and the OSS-Fuzz `base-builder-go` image (pinned by digest) build and run the fuzz targets in `.clusterfuzzlite/`. They run in CI only and are never linked; the maintainer approved them on 2026-12-02 as the portfolio's fuzzing standard.
+
 ## Reproducing every CI gate
 
 | CI job | Local command |
@@ -54,6 +56,7 @@ locked in `package-lock.json`.
 | Coverage Gate (85% per package) | `make coverage` |
 | Lint, with the complexity ceilings | `gofmt -l .` and `make lint` |
 | Fuzz | `make fuzz FUZZTIME=30s` |
+| ClusterFuzzLite (pull requests) | not reproducible without the OSS-Fuzz image; `.clusterfuzzlite/build.sh` lists the targets, the same ones `make fuzz` runs |
 | Vulnerability Scan | `go run golang.org/x/vuln/cmd/govulncheck@latest ./...` |
 | Crosscheck against passmcp | `make crosscheck` with passmcp at the lockstep version on `PATH` |
 | Repository Checks | `make smoke completions install-smoke versions schema-check family lockstep` |

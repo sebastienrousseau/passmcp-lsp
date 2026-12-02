@@ -12,6 +12,50 @@ All notable changes to passmcp-lsp are documented here. The format follows
 the family carries one version, and a release here with nothing in it is the
 version rule working.
 
+## [Unreleased]
+
+### Added
+
+- **ClusterFuzzLite fuzzes every pull request.** `FuzzParse` and
+  `FuzzFraming` are built with libFuzzer and AddressSanitizer
+  (`.clusterfuzzlite/`) and fuzzed for five minutes per pull request
+  (`cflite_pr.yml`), alongside the `make fuzz` run. The actions and the
+  OSS-Fuzz builder image are pinned, and `DEVELOPMENT.md` records them.
+
+### Changed
+
+- **Tool definitions are checked against MCP 2026-07-28**, not
+  2025-11-25. An `outputSchema` may now have any root `type`, an array
+  included, as the revision allows; `inputSchema` still needs
+  `"type": "object"`.
+- **New code `tool/x-mcp-header`** (error): an `x-mcp-header` value
+  that is empty, not an HTTP field-name token, or repeats another
+  ignoring case, or that sits on a property not of type `integer`,
+  `string` or `boolean` or not reached from the root through
+  `properties` alone. A Streamable HTTP client must drop such a tool
+  from `tools/list`.
+- **Upgrade the VS Code extension dependencies** in `/editors/vscode`:
+  `vscode-languageclient` 12.0.0, `@vscode/vsce` 4.1.1 and `@types/node`
+  26.6.11 ([#30](https://github.com/sebastienrousseau/passmcp-lsp/pull/30)).
+- **GitHub Actions updated**: `actions/setup-go` 7.1.0,
+  `github/codeql-action` 4.39.5, `DavidAnson/markdownlint-cli2-action`
+  25.1.0, `sigstore/cosign-installer` 4.1.4 and `ossf/scorecard-action`
+  2.6.0 ([#31](https://github.com/sebastienrousseau/passmcp-lsp/pull/31)).
+
+### Deprecated
+
+- **`tool/execution`** checks `execution.taskSupport`, a 2025-11-25
+  field. 2026-07-28 moved tasks into the `io.modelcontextprotocol/tasks`
+  extension, which has no per-tool field. Its message now says so. Under
+  the deprecation window in the README's Stability guarantees, the code
+  keeps working in 0.0.12 and is removed in 0.0.13.
+
+### Security
+
+- **Floor `minimatch` at 11.0.8 in `/editors/vscode`.** The override
+  `^11.0.1` resolved 11.0.4, inside GHSA-cf2h-pxjq-68xw and
+  GHSA-hqmv-qgp3-jx75; it now resolves 11.0.9.
+
 ## [0.0.10] - 2026-11-13
 
 In lockstep with passmcp 0.0.10, which brings the six Apache-2.0 MCP

@@ -56,7 +56,7 @@ func TestToolsProblems(t *testing.T) {
 		{Error, "tool/output-schema", "outputSchema must be a JSON Schema object"},
 		{Warning, "tool/annotations", "destructiveHint is meaningful only"},
 		{Error, "tool/annotations", "annotations must be an object"},
-		{Error, "tool/execution", "taskSupport"},
+		{Error, "tool/execution", "removed from Tool in MCP 2026-07-28"},
 		{Error, "tool/schema-type", `inputSchema.anyOf[0].type`},
 		{Error, "tool/schema-type", `inputSchema.$defs.d.type`},
 		{Error, "tool/schema-type", `inputSchema.not.type`},
