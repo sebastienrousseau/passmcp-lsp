@@ -14,6 +14,8 @@ version rule working.
 
 ## [Unreleased]
 
+## [0.0.11]
+
 ### Added
 
 - **ClusterFuzzLite fuzzes every pull request.** `FuzzParse` and
@@ -250,6 +252,7 @@ ships at the family's version, 0.0.2.
   signed checksums and SLSA provenance; `make install` with bash, zsh and
   fish completions.
 
+[0.0.11]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.9...v0.0.10
 [0.0.9]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.8...v0.0.9
 [0.0.8]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.7...v0.0.8
