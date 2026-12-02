@@ -14,6 +14,14 @@ version rule working.
 
 ## [Unreleased]
 
+### Added
+
+- **ClusterFuzzLite fuzzes every pull request.** `FuzzParse` and
+  `FuzzFraming` are built with libFuzzer and AddressSanitizer
+  (`.clusterfuzzlite/`) and fuzzed for five minutes per pull request
+  (`cflite_pr.yml`), alongside the `make fuzz` run. The actions and the
+  OSS-Fuzz builder image are pinned, and `DEVELOPMENT.md` records them.
+
 ### Changed
 
 - **Tool definitions are checked against MCP 2026-07-28**, not
