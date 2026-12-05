@@ -14,7 +14,7 @@ version rule working.
 
 ## [Unreleased]
 
-## [0.0.11]
+## [0.0.11] - 2026-12-03
 
 ### Added
 
@@ -26,6 +26,8 @@ version rule working.
 
 ### Changed
 
+- **In lockstep with passmcp 0.0.11**: passmcp-reporting is required at
+  v0.0.11, whose verifier packages are unchanged from v0.0.10.
 - **Tool definitions are checked against MCP 2026-07-28**, not
   2025-11-25. An `outputSchema` may now have any root `type`, an array
   included, as the revision allows; `inputSchema` still needs
