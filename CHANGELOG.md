@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
 # Changelog
@@ -14,6 +14,8 @@ version rule working.
 
 ## [Unreleased]
 
+## [0.0.11] - 2026-12-03
+
 ### Added
 
 - **ClusterFuzzLite fuzzes every pull request.** `FuzzParse` and
@@ -24,6 +26,8 @@ version rule working.
 
 ### Changed
 
+- **In lockstep with passmcp 0.0.11**: passmcp-reporting is required at
+  v0.0.11, whose verifier packages are unchanged from v0.0.10.
 - **Tool definitions are checked against MCP 2026-07-28**, not
   2025-11-25. An `outputSchema` may now have any root `type`, an array
   included, as the revision allows; `inputSchema` still needs
@@ -55,6 +59,13 @@ version rule working.
 - **Floor `minimatch` at 11.0.8 in `/editors/vscode`.** The override
   `^11.0.1` resolved 11.0.4, inside GHSA-cf2h-pxjq-68xw and
   GHSA-hqmv-qgp3-jx75; it now resolves 11.0.9.
+
+- **Go 1.26.11 is the minimum toolchain**, from 1.26.9. The `go`
+  directive moves so no build resolves a standard library affected by
+  GO-2026-6809 (`crypto/x509`, fixed in 1.26.10) or GO-2026-6859
+  (`net/http`, fixed in 1.26.11). govulncheck found neither reachable
+  from this module under 1.26.9; the floor keeps every build off the
+  affected standard library.
 
 ## [0.0.10] - 2026-11-13
 
@@ -250,6 +261,7 @@ ships at the family's version, 0.0.2.
   signed checksums and SLSA provenance; `make install` with bash, zsh and
   fish completions.
 
+[0.0.11]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.10...v0.0.11
 [0.0.10]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.9...v0.0.10
 [0.0.9]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.8...v0.0.9
 [0.0.8]: https://github.com/sebastienrousseau/passmcp-lsp/compare/v0.0.7...v0.0.8

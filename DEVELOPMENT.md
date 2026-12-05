@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com> -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
 # Development
@@ -12,9 +12,9 @@ file.
 
 | Tool | Version | Why |
 |---|---|---|
-| Go | 1.26.9 or later, the `go` directive in `go.mod` | `GOTOOLCHAIN=auto` downloads it; CI tests on that version and on latest stable |
+| Go | 1.26.11 or later, the `go` directive in `go.mod` | `GOTOOLCHAIN=auto` downloads it; CI tests on that version and on latest stable |
 | make | any | Task runner for everything below |
-| passmcp | the version in `CHANGELOG.md` | hover, and `make crosscheck`; `go install satellion.com/passmcp/cmd/passmcp@v0.0.10` |
+| passmcp | the version in `CHANGELOG.md` | hover, and `make crosscheck`; `go install satellion.com/passmcp/cmd/passmcp@v0.0.11` |
 | Node | 22 or later | only for `make vscode`, the VS Code extension |
 
 Optional, only for the gate that uses it: `golangci-lint` (`make lint`),
