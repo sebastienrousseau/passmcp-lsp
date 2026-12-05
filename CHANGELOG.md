@@ -14,6 +14,19 @@ version rule working.
 
 ## [Unreleased]
 
+### Security
+
+- **`minimatch` 11.0.10 in the VS Code extension** fixes
+  [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+  (low), which affects 11.0.6 to 11.0.9. The `overrides` floor moves
+  from `^11.0.8` to `^11.0.10` so no affected version can resolve
+  ([#34](https://github.com/sebastienrousseau/passmcp-lsp/pull/34)).
+
+### Changed
+
+- **GitHub Actions updated**: `actions/setup-node` 7.2.0
+  ([#35](https://github.com/sebastienrousseau/passmcp-lsp/pull/35)).
+
 ## [0.0.11] - 2026-12-03
 
 ### Added
